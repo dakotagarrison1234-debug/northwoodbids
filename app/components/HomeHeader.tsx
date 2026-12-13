@@ -5,6 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import UserMenu from "./UserMenu";
 import { IcoMagnifier, IcoGavel, IcoTrophy, IcoStar, IcoTruck } from "./BidIcons";
 import { LogoPumpkin } from "./Halloween";
+import { LightStrand, LogoSantaHat } from "./Winter";
 
 /**
  * Site header. Built to be easy to read and easy to hit:
@@ -104,6 +105,7 @@ export default function HomeHeader() {
               className="nb-logo-img h-10 sm:h-12 w-auto max-w-[40vw] sm:max-w-[220px] object-contain"
             />
             <LogoPumpkin />
+            <LogoSantaHat />
           </Link>
 
           {searchOpen ? (
@@ -218,6 +220,8 @@ export default function HomeHeader() {
 
       {/* Brand accent line */}
       <div aria-hidden className="h-[3px] bg-gradient-to-r from-[#6c4d39] via-[#c47b3e] to-[#4a7c59]" />
+      {/* Holidays: a strand of lights hangs off the bottom edge (over the page, no layout shift) */}
+      <LightStrand className="absolute inset-x-0 top-full -mt-[4px]" />
     </header>
   );
 }

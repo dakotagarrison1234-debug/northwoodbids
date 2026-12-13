@@ -4,6 +4,7 @@ import Script from "next/script";
 import { ClerkProvider } from "@clerk/nextjs";
 import HomeHeader from "@/app/components/HomeHeader";
 import { HalloweenRoot } from "@/app/components/Halloween";
+import { WinterRoot } from "@/app/components/Winter";
 import { GlobalFooter } from "@/app/components/SiteFooter";
 import ReferralClaimer from "@/app/components/ReferralClaimer";
 import PromoClaimer from "@/app/components/PromoClaimer";
@@ -156,6 +157,7 @@ gtag('config', 'G-1V4Q1BPW6B');`}
           {/* Site-wide brand + site-search structured data (invisible). */}
           <JsonLd data={siteGraphLd()} />
           <HalloweenRoot />
+          <WinterRoot />
           <HomeHeader />
           <ReferralClaimer />
           <PromoClaimer />

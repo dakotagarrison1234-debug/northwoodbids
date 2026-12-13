@@ -79,7 +79,7 @@ function HomeTile({
 }) {
   const dimmed = g.phase !== "live";
   return (
-    <article className="bg-white border border-[#e3d6bf] rounded-2xl overflow-hidden shadow-[0_6px_18px_-14px_rgba(60,40,25,0.45)] flex items-stretch">
+    <article className="nb-gift relative bg-white border border-[#e3d6bf] rounded-2xl overflow-hidden shadow-[0_6px_18px_-14px_rgba(60,40,25,0.45)] flex items-stretch">
       <PrizeArt g={g} className={`shrink-0 ${roomy ? "w-28 sm:w-36" : "w-24 sm:w-28"} ${dimmed ? "opacity-90" : ""}`} />
       <div className="flex-1 min-w-0 px-3.5 py-3 sm:px-4 flex flex-col justify-center gap-1.5">
         <div className="flex items-center gap-2 flex-wrap">

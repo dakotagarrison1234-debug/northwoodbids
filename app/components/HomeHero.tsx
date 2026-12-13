@@ -6,6 +6,7 @@ import CountUp from "./CountUp";
 import { PineMark } from "./Illustrations";
 import type { HeroSeason } from "@/lib/heroSeason";
 import { HeroHalloween, useHalloween, useHeroBand } from "./Halloween";
+import { Snowfall, useHolidayNow } from "./Winter";
 
 /**
  * The home hero — brand energy with depth and motion, auctions front and centre.
@@ -59,6 +60,8 @@ export default function HomeHero({
   const isPhone = useSyncExternalStore(subscribePhone, getIsPhone, () => false);
   // Halloween week swaps the lake loop for the haunted transformation (Halloween.tsx).
   const halloween = useHalloween();
+  // Dec 1 – Jan 6: the Christmas critter cut; Jan 7 – 31 falls back to the plain snowy lake.
+  const holiday = useHolidayNow();
   // Phones: the Halloween video sits above the copy as an uncropped 16:9 picture.
   const band = useHeroBand();
   // Asset names: northwoods-{loop|poster}[-winter][-mobile].{mp4|webp}
@@ -72,8 +75,9 @@ export default function HomeHero({
 
   const hasLive = liveAuctions > 0;
 
-  // Summer/fall, every width: the thin Michigan strip with everything on it.
-  if (!halloween && !winter) {
+  // Every season but Halloween week: the Michigan strip with everything on it.
+  // Winter swaps in the snowy Christmas cut of the same lakeshore.
+  if (!halloween) {
     return (
       <ThinHero
         liveAuctions={liveAuctions}
@@ -84,6 +88,7 @@ export default function HomeHero({
         welcome={welcome}
         motionOk={motionOk}
         isPhone={isPhone}
+        media={winter ? (holiday ? MI_WINTER : SNOW) : MI}
       />
     );
   }
@@ -273,6 +278,23 @@ const MI = {
   poster: `${MI_CDN}/5071af71-fa1d-4286-bbc3-177c5c64073f.webp`,
   posterMobile: `${MI_CDN}/3092f732-ad8f-4ff4-bacc-be6ab4cf1e55.webp`,
 };
+type HeroMedia = typeof MI;
+
+/** Dec 1 – Jan 31: the same lakeshore and critters under snow and Christmas lights (Seedance, Dec 2026). */
+const MI_WINTER: HeroMedia = {
+  video: `${MI_CDN}/6097b603-735a-4eeb-8347-694ceaf4bbb8.mp4`,
+  videoMobile: `${MI_CDN}/4a632888-92ca-43c5-9af2-77bbb91aba31.mp4`,
+  poster: `${MI_CDN}/338a492d-9451-4509-8333-fc071723300b.webp`,
+  posterMobile: `${MI_CDN}/c8d13490-40c9-4793-8092-63b4b884d501.webp`,
+};
+
+/** Jan 7 – 31: the plain snowy lake loop (no Christmas decorations). */
+const SNOW: HeroMedia = {
+  video: "/hero/northwoods-loop-winter.mp4",
+  videoMobile: "/hero/northwoods-loop-winter-mobile.mp4",
+  poster: "/hero/northwoods-poster-winter.webp",
+  posterMobile: "/hero/northwoods-poster-winter-mobile.webp",
+};
 
 /**
  * The Michigan hero, laid out like a normal website hero: the video fills the
@@ -289,6 +311,7 @@ function ThinHero({
   welcome,
   motionOk,
   isPhone,
+  media,
 }: {
   liveAuctions: number;
   liveLots: number;
@@ -298,10 +321,11 @@ function ThinHero({
   welcome: { name: string; winning: number; outbid: number } | null;
   motionOk: boolean;
   isPhone: boolean;
+  media: HeroMedia;
 }) {
   const hasLive = liveAuctions > 0;
-  const src = isPhone ? MI.videoMobile : MI.video;
-  const poster = isPhone ? MI.posterMobile : MI.poster;
+  const src = isPhone ? media.videoMobile : media.video;
+  const poster = isPhone ? media.posterMobile : media.poster;
   const shadow = "[text-shadow:0_2px_14px_rgba(20,14,8,0.55)]";
   const btn = "inline-flex items-center justify-center rounded-xl font-black transition-all active:scale-[0.99] text-center";
   const primary = `${btn} bg-[#f0a35a] hover:bg-[#f4b273] text-[#241a12] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)]`;
@@ -328,36 +352,48 @@ function ThinHero({
         {/* even tint over the whole picture, a little deeper behind the words */}
         <div className="absolute inset-0 bg-[#1c140c]/35" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_50%,rgba(20,14,8,0.35)_0%,rgba(20,14,8,0)_100%)]" />
+        {/* Holidays: soft snow drifting over the picture */}
+        {motionOk && <Snowfall count={isPhone ? 22 : 40} />}
       </div>
 
       {/* One centered stack, even gaps */}
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 sm:gap-4 px-4 text-center">
         {welcome ? (
+          /* Signed in: one line and one row of small pills, so the picture stays open. */
           <>
-            <p className={`nb-rise text-[#fbf4e6] text-[15px] sm:text-xl font-bold ${shadow}`} style={{ animationDelay: "40ms" }}>Welcome back,</p>
             <h1
-              className={`nb-rise -mt-2 sm:-mt-3 font-display text-[clamp(1.7rem,8vw,2.4rem)] sm:text-[clamp(2.6rem,5vw,4.5rem)] leading-[1.02] font-black tracking-tight text-white max-w-[90%] truncate ${shadow}`}
-              style={{ animationDelay: "120ms" }}
+              className={`nb-rise font-display text-[clamp(1.45rem,6.6vw,2.1rem)] sm:text-[clamp(2.2rem,4.2vw,3.6rem)] leading-[1.05] font-black tracking-tight text-white max-w-[92%] truncate ${shadow}`}
+              style={{ animationDelay: "60ms" }}
             >
-              {welcome.name}
+              Welcome back, <span className="text-[#f0a35a]">{welcome.name}</span>
             </h1>
-            <div className="hidden sm:grid nb-rise grid-cols-3 gap-3 w-[440px] max-w-full" style={{ animationDelay: "200ms" }}>
-              {[
-                { href: "/dashboard?tab=winning", value: welcome.winning, label: "Winning", tone: "text-[#2f5d3a]" },
-                { href: "/dashboard?tab=losing", value: welcome.outbid, label: "Outbid", tone: welcome.outbid > 0 ? "text-[#b42318]" : "text-[#241a12]" },
-                { href: "#live-auctions", value: liveAuctions, label: liveAuctions === 1 ? "Live auction" : "Live auctions", tone: "text-[#241a12]" },
-              ].map((c) => (
-                <Link key={c.label} href={c.href} className="rounded-2xl bg-[#fbf4e6]/95 py-3 px-1 text-center shadow-sm hover:bg-white transition-colors">
-                  <div className={`font-display font-black text-4xl leading-none tabular-nums ${c.tone}`}>
-                    <CountUp value={c.value} />
-                  </div>
-                  <div className="mt-1 text-[14px] font-bold uppercase tracking-wide text-[#6f5b46]">{c.label}</div>
-                </Link>
-              ))}
+            <div className="nb-rise flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap" style={{ animationDelay: "160ms" }}>
+              <Link
+                href="/dashboard?tab=winning"
+                className="inline-flex items-center gap-2 h-10 sm:h-11 pl-1.5 pr-3.5 sm:pr-4 rounded-full bg-[#fbf4e6]/95 hover:bg-white text-[#241a12] text-[14px] sm:text-[15px] font-bold shadow-[0_6px_18px_-8px_rgba(0,0,0,0.6)] transition-colors"
+              >
+                <span className="min-w-7 h-7 px-1.5 grid place-items-center rounded-full bg-[#2f5d3a] text-white font-black tabular-nums">
+                  <CountUp value={welcome.winning} />
+                </span>
+                Winning
+              </Link>
+              <Link
+                href="/dashboard?tab=losing"
+                className="inline-flex items-center gap-2 h-10 sm:h-11 pl-1.5 pr-3.5 sm:pr-4 rounded-full bg-[#fbf4e6]/95 hover:bg-white text-[#241a12] text-[14px] sm:text-[15px] font-bold shadow-[0_6px_18px_-8px_rgba(0,0,0,0.6)] transition-colors"
+              >
+                <span
+                  className={`min-w-7 h-7 px-1.5 grid place-items-center rounded-full font-black tabular-nums ${
+                    welcome.outbid > 0 ? "bg-[#b42318] text-white" : "bg-[#e3d6bf] text-[#6f5b46]"
+                  }`}
+                >
+                  <CountUp value={welcome.outbid} />
+                </span>
+                Outbid
+              </Link>
+              <Link href="/dashboard" className="inline-flex items-center justify-center h-10 sm:h-11 px-4 sm:px-5 rounded-full bg-[#f0a35a] hover:bg-[#f4b273] text-[#241a12] text-[14px] sm:text-[15px] font-black shadow-[0_6px_18px_-8px_rgba(0,0,0,0.6)] transition-colors active:scale-[0.99]">
+                My Bids
+              </Link>
             </div>
-            <Link href="/dashboard" className={`${primary} nb-rise text-[15px] sm:text-lg h-11 sm:h-12 w-[180px] sm:w-[440px] max-w-full`} style={{ animationDelay: "260ms" }}>
-              My Bids
-            </Link>
           </>
         ) : (
           <>
