@@ -20,18 +20,34 @@ function Pine({ x, y, s = 1, fill = MOSS_DK }: { x: number; y: number; s?: numbe
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <rect x="-2.5" y="0" width="5" height="14" rx="1" fill={BARK} />
       <path d="M0 -46 L16 -10 L9 -10 L20 8 L-20 8 L-9 -10 L-16 -10 Z" fill={fill} />
+      {/* Holiday season only (html[data-xmas], see globals.css): snow on the tip and branch ends */}
+      <g className="nb-xmas-only" fill="#fffdf8">
+        <path d="M0 -46 L6.6 -31 Q4.2 -28.6 2.2 -31 Q0 -28 -2.2 -31 Q-4.2 -28.6 -6.6 -31 Z" />
+        <ellipse cx="-12.5" cy="-10.6" rx="4.2" ry="1.7" />
+        <ellipse cx="12.5" cy="-10.6" rx="4.2" ry="1.7" />
+        <ellipse cx="-15.5" cy="7.2" rx="5" ry="1.9" />
+        <ellipse cx="15.5" cy="7.2" rx="5" ry="1.9" />
+      </g>
     </g>
   );
 }
+
+/* A soft, wavy snow drift along the ridge's ground line (holiday season only). */
+const SNOW_DRIFT = (() => {
+  // Even soft bumps; the lowest point (y 201) still covers the bark line at 206.
+  let d = "M0 201";
+  for (let x = 0; x < 1200; x += 60) d += ` Q${x + 30} ${x % 120 === 0 ? 192 : 195} ${x + 60} 201`;
+  return d + " V220 H0 Z";
+})();
 
 /* Wide layered forest ridge — sits at the bottom of heroes / top of footers */
 export function PineRidge({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 1200 220" className={className} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       {/* far hills */}
-      <path d="M0 220 V130 Q150 80 330 118 T660 104 T980 124 T1200 100 V220Z" fill={TAN} opacity="0.55" />
+      <path className="nb-hill-far" d="M0 220 V130 Q150 80 330 118 T660 104 T980 124 T1200 100 V220Z" fill={TAN} opacity="0.55" />
       {/* mid hill */}
-      <path d="M0 220 V160 Q220 118 480 148 T920 142 T1200 158 V220Z" fill={SAND} opacity="0.6" />
+      <path className="nb-hill-mid" d="M0 220 V160 Q220 118 480 148 T920 142 T1200 158 V220Z" fill={SAND} opacity="0.6" />
       {/* back pine band (lighter moss) */}
       {[60, 130, 200, 280, 360, 470, 560, 650, 760, 860, 960, 1060, 1150].map((x, i) => (
         <Pine key={`b${i}`} x={x} y={150} s={0.8} fill={MOSS} />
@@ -42,6 +58,7 @@ export function PineRidge({ className = "" }: { className?: string }) {
       ))}
       {/* ground line */}
       <rect x="0" y="206" width="1200" height="14" fill={BARK} opacity="0.85" />
+      <path className="nb-xmas-only" d={SNOW_DRIFT} fill="#fffdf8" />
     </svg>
   );
 }
@@ -104,12 +121,23 @@ export function BranchDivider({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 240 24" className={className} fill="none" aria-hidden="true">
       <line x1="20" y1="12" x2="220" y2="12" stroke={TAN} strokeWidth="2" />
-      <g transform="translate(120 12)">
+      <g transform="translate(120 12)" className="nb-xmas-hide">
         <circle r="4" fill={LEATHER} />
         <g stroke={MOSS_DK} strokeWidth="2.5" strokeLinecap="round">
           <path d="M-10 0 l-14 -7 M-10 0 l-14 7 M-22 0 l-12 -6 M-22 0 l-12 6" />
           <path d="M10 0 l14 -7 M10 0 l14 7 M22 0 l12 -6 M22 0 l12 6" />
         </g>
+      </g>
+      {/* Holiday season: a holly sprig with berries in the middle */}
+      <g transform="translate(120 12)" className="nb-xmas-only">
+        <path d="M-2 1 C-8 -9 -20 -10 -27 -4 C-24 -3 -23 -1 -24 1 C-21 0 -19 2 -19 4 C-13 1 -7 3 -2 1Z" fill="#2f5d3a" />
+        <path d="M2 1 C8 -9 20 -10 27 -4 C24 -3 23 -1 24 1 C21 0 19 2 19 4 C13 1 7 3 2 1Z" fill="#1f4d2c" />
+        <path d="M-2 0 C-10 -3 -16 -1 -20 2" stroke="#173b22" strokeWidth=".8" fill="none" opacity=".6" />
+        <path d="M2 0 C10 -3 16 -1 20 2" stroke="#0f2c18" strokeWidth=".8" fill="none" opacity=".6" />
+        <circle cx="-3.6" cy="2.4" r="3.6" fill="#b3122e" />
+        <circle cx="3.6" cy="2.4" r="3.6" fill="#c8102e" />
+        <circle cx="0" cy="-2.6" r="3.6" fill="#d61f3a" />
+        <circle cx="-1" cy="-3.7" r="1" fill="#ff9aa8" opacity=".8" />
       </g>
     </svg>
   );

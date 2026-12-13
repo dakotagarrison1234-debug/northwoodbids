@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PineMark, PineRidge } from "./Illustrations";
 import { FooterHalloween } from "./Halloween";
-import { FooterWinter } from "./Winter";
+import { HolidayGreeting } from "./Winter";
 
 function Pin() {
   return (
@@ -44,8 +44,8 @@ const COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
 ];
 
 const PICKUPS = [
-  { town: "Corunna", note: "Shiawassee County · 24/7 pickup" },
-  { town: "Gladwin", note: "Gladwin County" },
+  { town: "Corunna", note: "Shiawassee Co.", open247: true },
+  { town: "Gladwin", note: "Gladwin Co.", open247: false },
 ];
 
 /* Dark walnut plank footer with a pine ridge along the top edge. */
@@ -53,10 +53,10 @@ export default function SiteFooter() {
   return (
     <footer className="relative overflow-hidden bg-[#2f2114] text-[#e7dcc6]">
       {/* Pine ridge sits on the cream page and hands off into the walnut panel. */}
-      <div className="relative bg-[#f1e7d5]">
+      {/* z-[1] keeps the plank grain below from striping the cream band. */}
+      <div className="relative z-[1] bg-[#f1e7d5]">
         <PineRidge className="nb-feather-x block w-full h-20 sm:h-28" />
         <FooterHalloween />
-        <FooterWinter />
       </div>
 
       {/* Weathered vertical plank grain */}
@@ -73,8 +73,10 @@ export default function SiteFooter() {
         style={{ background: "radial-gradient(120% 80% at 50% 0%, rgba(108,77,57,0.45), transparent 60%)" }}
       />
 
-      <div className="relative safe-x max-w-6xl mx-auto px-6 pt-10 pb-8">
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-8">
+      <div className="relative safe-x max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8">
+        {/* Holiday season: greeting card on the walnut (renders nothing otherwise) */}
+        <HolidayGreeting />
+        <div className="px-2 sm:px-0 grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-8">
           {/* Brand */}
           <div className="col-span-2 md:col-span-5">
             <Link href="/" className="nb-focus inline-flex items-center gap-2.5 rounded-lg">
@@ -93,7 +95,13 @@ export default function SiteFooter() {
                     <span className="text-[#f0a35a]"><Pin /></span>
                     {p.town}
                   </div>
-                  <p className="text-[13px] text-[#b3a085] mt-0.5 pl-5">{p.note}, MI</p>
+                  <p className="text-[13px] text-[#b3a085] mt-0.5 pl-5 whitespace-nowrap">{p.note}, MI</p>
+                  {p.open247 && (
+                    <span className="mt-1.5 ml-5 inline-flex items-center gap-1.5 rounded-full bg-[#1f4d2c] px-2 py-0.5 text-[12px] font-bold text-[#cfe8cc]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#7fd18b]" />
+                      Open 24/7
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -119,7 +127,7 @@ export default function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-9 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-[#a08b6e]">
+        <div className="mx-2 sm:mx-0 mt-9 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-[#a08b6e]">
           <span>&copy; {new Date().getFullYear()} Northwood Bids. Mid-Michigan, born and raised.</span>
           <span className="text-[#8a7559]">Real bids, real pickup, honest shipping.</span>
         </div>

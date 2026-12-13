@@ -28,6 +28,7 @@ import JsonLd from "./components/JsonLd";
 import { localBusinessLd } from "@/lib/seo";
 import { WoodenCrate, BranchDivider, PineRidge, GavelEmblem } from "./components/Illustrations";
 import SectionHeader from "./components/SectionHeader";
+import { GiftSeasonBand, CtaWinter } from "./components/Winter";
 import {
   IcoGavel,
   IcoTrophy,
@@ -232,6 +233,9 @@ export default async function HomePage() {
         />
       </section>
 
+      {/* Holiday season: gift-season ribbon (renders nothing the rest of the year) */}
+      <GiftSeasonBand />
+
       {/* Active giveaway (renders nothing when there isn't one) */}
       <GiveawayCard />
 
@@ -410,10 +414,12 @@ export default async function HomePage() {
                 style={{ background: "radial-gradient(circle, rgba(240,163,90,0.28) 0%, rgba(240,163,90,0) 70%)" }}
               />
               <PineRidge className="nb-feather-x absolute bottom-0 left-0 w-full h-24 opacity-30" />
+              {/* Holiday season: lights along the top edge and a little snow */}
+              <CtaWinter />
             </div>
             <div className="relative px-6 sm:px-10 pt-9 pb-24 sm:pb-28 text-center">
               <GavelEmblem className="w-14 h-14 mx-auto mb-4" />
-              <h2 className="font-display text-3xl sm:text-5xl font-black leading-[0.95] tracking-tight text-white mt-2">
+              <h2 className="font-display text-3xl sm:text-5xl font-black leading-[0.95] tracking-tight text-white mt-2 text-balance">
                 Every lot starts at $2.
                 <br />
                 <span className="text-[#f0a35a]">Where it lands is up to you.</span>
