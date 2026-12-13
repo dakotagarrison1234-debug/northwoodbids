@@ -37,28 +37,47 @@ export default function HomeHeader() {
   const [openedOn, setOpenedOn] = useState<string | null>(null);
   const [searchQ, setSearchQ] = useState("");
   const [scrolled, setScrolled] = useState(false);
-  const [tabsHidden, setTabsHidden] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const lastY = useRef(0);
+  const travel = useRef(0);
   const router = useRouter();
   const pathname = usePathname();
   const searchOpen = openedOn !== null && openedOn === pathname;
   const setSearchOpen = (v: boolean) => setOpenedOn(v ? pathname ?? "/" : null);
 
-  // Firm up the bar once the page moves; tuck the phone tab row away while
-  // scrolling down, bring it back on any scroll up.
+  // Firm up the bar once the page moves. On phones the whole header slides up
+  // out of the way after a real scroll down and slides back on a real scroll up.
+  // It slides (transform), never changes height, so the page can't jump and
+  // feed back into the scroll position. Small jitters and the iOS rubber-band
+  // at the top/bottom are ignored.
   useEffect(() => {
-    const onScroll = () => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
       setScrolled(y > 8);
-      const dy = y - lastY.current;
-      if (y < 80) setTabsHidden(false);
-      else if (dy > 6) setTabsHidden(true);
-      else if (dy < -6) setTabsHidden(false);
-      lastY.current = y;
+      if (y <= 120) {
+        travel.current = 0;
+        setTucked(false);
+      } else if (y < max - 2) {
+        const dy = y - lastY.current;
+        // Keep a running distance in one direction; flip resets it.
+        travel.current = Math.sign(dy) === Math.sign(travel.current) ? travel.current + dy : dy;
+        if (travel.current > 28) setTucked(true);
+        else if (travel.current < -18) setTucked(false);
+      }
+      lastY.current = Math.max(0, Math.min(y, max));
     };
-    onScroll();
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   if (
@@ -86,9 +105,9 @@ export default function HomeHeader() {
 
   return (
     <header
-      className={`nb-site-header safe-x sticky top-0 z-40 backdrop-blur-md transition-[box-shadow,background-color] duration-200 ${
+      className={`nb-site-header safe-x sticky top-0 z-40 backdrop-blur-md transition-[box-shadow,background-color,translate] duration-300 ease-out ${
         scrolled ? "bg-[#fbf4e6]/97 shadow-[0_8px_22px_-14px_rgba(60,40,25,0.55)]" : "bg-[#fbf4e6]/92"
-      }`}
+      } ${tucked && !searchOpen ? "max-md:-translate-y-[calc(100%+24px)]" : ""}`}
     >
       {/* ── Main row ── */}
       <div className="nb-header-pad px-3 sm:px-5">
@@ -194,10 +213,7 @@ export default function HomeHeader() {
       </div>
 
       {/* ── Phone tab row: the four places people go ── */}
-      <nav
-        aria-label="Main"
-        className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-200 ${tabsHidden && !searchOpen ? "max-h-0 opacity-0" : "max-h-20 opacity-100"}`}
-      >
+      <nav aria-label="Main" className="md:hidden">
         <div className="grid grid-cols-4 px-1.5 pb-1.5">
           {PHONE_TABS.map((t) => {
             const active = isActive(t.match);

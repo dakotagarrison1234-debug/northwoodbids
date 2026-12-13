@@ -280,6 +280,12 @@ const MI = {
 };
 type HeroMedia = typeof MI;
 
+/** "Dakota Garrison" -> "Dakota"; long single names are capped so the greeting always fits. */
+function firstName(name: string): string {
+  const first = name.trim().split(/\s+/)[0] || "there";
+  return first.length > 14 ? `${first.slice(0, 13)}…` : first;
+}
+
 /** Dec 1 – Jan 31: the same lakeshore and critters under snow and Christmas lights (Seedance, Dec 2026). */
 const MI_WINTER: HeroMedia = {
   video: `${MI_CDN}/6097b603-735a-4eeb-8347-694ceaf4bbb8.mp4`,
@@ -357,32 +363,32 @@ function ThinHero({
       </div>
 
       {/* One centered stack, even gaps */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 sm:gap-4 px-4 text-center">
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 sm:gap-4 px-4 max-[359px]:px-3 text-center">
         {welcome ? (
           /* Signed in: one line and one row of small pills, so the picture stays open. */
           <>
             <h1
-              className={`nb-rise font-display text-[clamp(1.45rem,6.6vw,2.1rem)] sm:text-[clamp(2.2rem,4.2vw,3.6rem)] leading-[1.05] font-black tracking-tight text-white max-w-[92%] truncate ${shadow}`}
+              className={`nb-rise font-display text-[clamp(1.4rem,6.4vw,2.1rem)] sm:text-[clamp(2.2rem,4.2vw,3.6rem)] leading-[1.08] font-black tracking-tight text-white max-w-[94%] text-balance break-words ${shadow}`}
               style={{ animationDelay: "60ms" }}
             >
-              Welcome back, <span className="text-[#f0a35a]">{welcome.name}</span>
+              Welcome back, <span className="text-[#f0a35a] whitespace-nowrap">{firstName(welcome.name)}</span>
             </h1>
-            <div className="nb-rise flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap" style={{ animationDelay: "160ms" }}>
+            <div className="nb-rise flex items-center justify-center gap-2 max-[359px]:gap-1.5 sm:gap-2.5 flex-wrap" style={{ animationDelay: "160ms" }}>
               <Link
                 href="/dashboard?tab=winning"
-                className="inline-flex items-center gap-2 h-10 sm:h-11 pl-1.5 pr-3.5 sm:pr-4 rounded-full bg-[#fbf4e6]/95 hover:bg-white text-[#241a12] text-[14px] sm:text-[15px] font-bold shadow-[0_6px_18px_-8px_rgba(0,0,0,0.6)] transition-colors"
+                className="inline-flex items-center gap-2 max-[359px]:gap-1.5 h-10 max-[359px]:h-9 sm:h-11 pl-1.5 max-[359px]:pl-1 pr-3.5 max-[359px]:pr-3 sm:pr-4 rounded-full bg-[#fbf4e6]/95 hover:bg-white text-[#241a12] text-[14px] max-[359px]:text-[13px] sm:text-[15px] font-bold shadow-[0_6px_18px_-8px_rgba(0,0,0,0.6)] transition-colors"
               >
-                <span className="min-w-7 h-7 px-1.5 grid place-items-center rounded-full bg-[#2f5d3a] text-white font-black tabular-nums">
+                <span className="min-w-7 h-7 max-[359px]:min-w-6 max-[359px]:h-6 px-1.5 grid place-items-center rounded-full bg-[#2f5d3a] text-white font-black tabular-nums">
                   <CountUp value={welcome.winning} />
                 </span>
                 Winning
               </Link>
               <Link
                 href="/dashboard?tab=losing"
-                className="inline-flex items-center gap-2 h-10 sm:h-11 pl-1.5 pr-3.5 sm:pr-4 rounded-full bg-[#fbf4e6]/95 hover:bg-white text-[#241a12] text-[14px] sm:text-[15px] font-bold shadow-[0_6px_18px_-8px_rgba(0,0,0,0.6)] transition-colors"
+                className="inline-flex items-center gap-2 max-[359px]:gap-1.5 h-10 max-[359px]:h-9 sm:h-11 pl-1.5 max-[359px]:pl-1 pr-3.5 max-[359px]:pr-3 sm:pr-4 rounded-full bg-[#fbf4e6]/95 hover:bg-white text-[#241a12] text-[14px] max-[359px]:text-[13px] sm:text-[15px] font-bold shadow-[0_6px_18px_-8px_rgba(0,0,0,0.6)] transition-colors"
               >
                 <span
-                  className={`min-w-7 h-7 px-1.5 grid place-items-center rounded-full font-black tabular-nums ${
+                  className={`min-w-7 h-7 max-[359px]:min-w-6 max-[359px]:h-6 px-1.5 grid place-items-center rounded-full font-black tabular-nums ${
                     welcome.outbid > 0 ? "bg-[#b42318] text-white" : "bg-[#e3d6bf] text-[#6f5b46]"
                   }`}
                 >
@@ -390,7 +396,7 @@ function ThinHero({
                 </span>
                 Outbid
               </Link>
-              <Link href="/dashboard" className="inline-flex items-center justify-center h-10 sm:h-11 px-4 sm:px-5 rounded-full bg-[#f0a35a] hover:bg-[#f4b273] text-[#241a12] text-[14px] sm:text-[15px] font-black shadow-[0_6px_18px_-8px_rgba(0,0,0,0.6)] transition-colors active:scale-[0.99]">
+              <Link href="/dashboard" className="max-[359px]:hidden inline-flex items-center justify-center h-10 max-[359px]:h-9 sm:h-11 px-4 max-[359px]:px-3.5 sm:px-5 rounded-full bg-[#f0a35a] hover:bg-[#f4b273] text-[#241a12] text-[14px] max-[359px]:text-[13px] sm:text-[15px] font-black shadow-[0_6px_18px_-8px_rgba(0,0,0,0.6)] transition-colors active:scale-[0.99]">
                 My Bids
               </Link>
             </div>

@@ -132,15 +132,24 @@ export function Bow({ className = "w-10 h-8" }: { className?: string }) {
   );
 }
 
-/** A little Santa hat that sits on the header logo. */
+/**
+ * A Santa hat resting on the top of the logo's "N". The logo is a square image
+ * with the letters starting ~16% down, so the hat is placed in percentages of
+ * the logo box and scales with it at every size.
+ */
 export function LogoSantaHat() {
   const on = useHoliday();
   if (!on) return null;
   return (
-    <svg viewBox="0 0 48 40" className="pointer-events-none absolute -top-1.5 -left-2 w-7 h-6 sm:-top-2.5 sm:w-8 sm:h-7 -rotate-[18deg] drop-shadow-sm" aria-hidden>
-      <path d="M6 30 C10 14 22 4 34 6 C40 7 44 12 43 18 C40 14 36 13 33 15 C28 18 24 26 22 31 Z" fill="#d6202f" />
-      <circle cx="43" cy="19" r="4.5" fill="#fff" />
-      <rect x="2" y="27" width="26" height="8" rx="4" fill="#fff" />
+    <svg
+      viewBox="0 0 60 48"
+      className="pointer-events-none absolute left-[-9%] top-[-12%] w-[54%] h-auto -rotate-[16deg] drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)]"
+      aria-hidden
+    >
+      <path d="M8 38C10 24 20 10 36 7C46 5 54 10 55 21C51 16 46 14 42 16C46 23 48 30 50 38Z" fill="#d6202f" />
+      <path d="M42 16C46 23 48 30 50 38L44 38C43 30 41 23 38 18Z" fill="#a8121f" opacity=".55" />
+      <circle cx="55" cy="23" r="5.5" fill="#fff" />
+      <rect x="2" y="33" width="52" height="11" rx="5.5" fill="#fff" />
     </svg>
   );
 }
